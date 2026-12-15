@@ -28,9 +28,13 @@ else:
 
         model_name = input("Enter the model name: ")
         training_accuracy = input("Enter the training accuracy(0 to 1): ") 
+        # Training accuracy tells us how many predictions the model gets correct on its training dataset.
         testing_accuracy = input("Enter the testing accuracy(0 to 1): ")
+        # Testing accuracy tells us how many predictions the model gets correct on previously unseen testing data.
         training_loss = input("Enter the training loss: ")
+        # Training loss is a measure of how well the model is performing on the training dataset. A lower loss indicates better performance.
         testing_loss = input("Enter the testing loss: ")
+        # Testing loss is a measure of how well the model is performing on the testing dataset. A lower loss indicates better performance.
 
         try:
             training_accuracy = float(training_accuracy)
@@ -45,7 +49,7 @@ else:
                training_accuracy_percentage = training_accuracy * 100
                testing_accuracy_percentage = testing_accuracy * 100
                accuracy_difference = abs(training_accuracy_percentage - testing_accuracy_percentage)
-               training_loss_difference = abs(training_loss - testing_loss)
+               loss_difference = abs(training_loss - testing_loss)
                if testing_accuracy>=0.90 and testing_loss<0.05:
                     model_performance = "Excellent"
                elif testing_accuracy>=0.80 and testing_loss<0.10:
@@ -54,7 +58,9 @@ else:
                     model_performance = "Average"
                else:
                     model_performance = "Needs Improvement"
-               
+
+               # Check for overfitting: If the training accuracy is significantly higher than the testing accuracy, it may indicate that the model is overfitting to the training data.
+               # Overfitting means that the model performs well on the training data but poorly on unseen testing data, indicating that it has learned noise or irrelevant patterns from the training data rather than generalizing well to new data.
                if training_accuracy - testing_accuracy > 0.10:
                    overfitting = "Warning: Possible Overfitting Detected."
 
@@ -88,7 +94,7 @@ else:
                print(f"Testing Loss: {testing_loss:.3f}\n")
 
                print(f"Accuracy Difference: {accuracy_difference:.2f} percentage points")
-               print(f"Loss Difference: {training_loss_difference:.4f}\n")
+               print(f"Loss Difference: {loss_difference:.4f}\n")
 
                print(f"Model Performance: {model_performance}")
                print(f"Overfitting Status:\n{overfitting}")
