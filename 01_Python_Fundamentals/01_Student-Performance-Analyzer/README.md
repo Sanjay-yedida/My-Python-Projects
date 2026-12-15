@@ -44,7 +44,7 @@ It collects student information, validates marks, calculates academic statistics
 3. Run the following command in the terminal:
 
 ```bash
-python 01_student_performance_analyzer.py
+python student_performance_analyzer.py
 ```
 
 4. Enter the requested student information and marks.
